@@ -11,7 +11,7 @@ use local_ip_address::local_ip;
 pub mod e9571_lib1 {
     use super::*;
 
-    /// 生成高精度随机用户 ID
+    /// Generate a high-precision random user ID
     pub fn high_rand_user(prefix: &str) -> String {
         let now = SystemTime::now();
         let timestamp = now.duration_since(UNIX_EPOCH).unwrap().as_secs();
@@ -19,7 +19,7 @@ pub mod e9571_lib1 {
         format!("{}_{}_{}", prefix, timestamp, rand_num)
     }
 
-    /// 超精简 HTTP GET 请求
+    /// Ultra-simplified HTTP GET request
     pub fn get_http(url_str: &str) -> Result<String, Box<dyn std::error::Error>> {
         let client = Client::builder()
             .timeout(Duration::from_secs(30))
@@ -29,7 +29,7 @@ pub mod e9571_lib1 {
         Ok(body)
     }
 
-    /// 带超时和日志的 HTTP GET 请求
+    /// HTTP GET request with timeout and logging
     pub fn get_http_wait(url_str: &str, wait: u64, show: i32) -> Result<String, Box<dyn std::error::Error>> {
         if show == 1 {
             let now: DateTime<Local> = DateTime::from(SystemTime::now());
@@ -44,42 +44,42 @@ pub mod e9571_lib1 {
         Ok(body)
     }
 
-    /// 辅助函数：获取当前时间
+    /// Helper function: Get current time
     fn now() -> DateTime<Local> {
         DateTime::from(SystemTime::now())
     }
 
-    /// String 转 int
+    /// Convert string to int
     pub fn parse_int(value: &str) -> i32 {
         value.parse::<i32>().unwrap_or(-1)
     }
 
-    /// String 转 int8
+    /// Convert string to int8
     pub fn parse_int8(value: &str) -> i8 {
         value.parse::<i8>().unwrap_or(-1)
     }
 
-    /// String 转 uint8
+    /// Convert string to uint8
     pub fn parse_uint8(value: &str) -> u8 {
         value.parse::<u8>().unwrap_or(0)
     }
 
-    /// String 转 int64
+    /// Convert string to int64
     pub fn parse_int64(value: &str) -> i64 {
         value.parse::<i64>().unwrap_or(-1)
     }
 
-    /// String 转 uint64
+    /// Convert string to uint64
     pub fn parse_uint64(value: &str) -> u64 {
         value.parse::<u64>().unwrap_or(0)
     }
 
-    /// String 转 float64
+    /// Convert string to float64
     pub fn parse_float(value: &str) -> f64 {
         value.parse::<f64>().unwrap_or(-1.0)
     }
 
-    /// 正则表达式提取所有匹配项
+    /// Extract all matches using regular expression
     pub fn get_data_preg_list(parameter: &str, source: &str) -> Vec<String> {
         let re = Regex::new(parameter).unwrap();
         re.find_iter(source)
@@ -87,7 +87,7 @@ pub mod e9571_lib1 {
             .collect()
     }
 
-    /// 从正则结果中提取包含指定特征的第一个字符串
+    /// Extract the first string containing the specified pattern from regex results
     pub fn get_data_preg_str(parameter: Vec<String>, sign: &str) -> String {
         for value in parameter {
             if value.contains(sign) {
@@ -97,7 +97,7 @@ pub mod e9571_lib1 {
         String::new()
     }
 
-    /// 动态匹配整数或浮点数
+    /// Dynamically match integers or floating-point numbers
     pub fn create_number(source: &str) -> String {
         let int_regex = Regex::new(r"[+-]?\d+").unwrap();
         let results = get_data_preg_list(r"[+-]?\d+", source);
@@ -114,40 +114,40 @@ pub mod e9571_lib1 {
         results[0].clone()
     }
 
-    /// 提取所有字母和数字（比特币地址）
+    /// Extract all letters and digits (Bitcoin address)
     pub fn get_data_preg_address(parameter: &str) -> String {
         let regex = Regex::new(r"[A-Za-z\d]+").unwrap();
         let results = get_data_preg_list(r"[A-Za-z\d]+", parameter);
         results.join("")
     }
 
-    /// 仅提取字母
+    /// Extract only letters
     pub fn get_data_preg_address_letter(parameter: &str) -> String {
         let regex = Regex::new(r"[A-Za-z]+").unwrap();
         let results = get_data_preg_list(r"[A-Za-z]+", parameter);
         results.get(0).cloned().unwrap_or_default()
     }
 
-    /// 超级定位：提取正则匹配后指定长度的字符串
+    /// Super positioning: Extract a string of specified length after regex match
     pub fn get_data_preg_search_str(parameter: &str, regexp_str: &str, sign: &str, number: usize) -> String {
         let results = get_data_preg_list(regexp_str, parameter);
         let value = get_data_preg_str(results, sign);
         value.chars().take(number).collect()
     }
 
-    /// 排序 Map 键
+    /// Sort map keys
     pub fn taxis_map(m: std::collections::HashMap<String, String>) -> Vec<String> {
         let mut sorted_keys: Vec<String> = m.keys().cloned().collect();
         sorted_keys.sort();
         sorted_keys
     }
 
-    /// 格式化错误
+    /// Format error
     pub fn sprintf_err_write(str: &str) -> Box<dyn std::error::Error> {
         Box::<dyn std::error::Error>::from(str.to_string())
     }
 
-    /// 格式化错误消息
+    /// Format error message
     pub fn sprintf_err_msg(err: Option<&dyn std::error::Error>) -> String {
         match err {
             Some(e) => e.to_string(),
@@ -155,19 +155,18 @@ pub mod e9571_lib1 {
         }
     }
 
-
-    /// MD5 加密（大写）
+    /// MD5 encryption (uppercase)
     pub fn default_encode_md5(data_source: &str) -> String {
         let digest = md5::compute(data_source);
         format!("{:X}", digest)
     }
 
-    /// 字符串分词
+    /// String tokenization
     pub fn word_split(data_source: &str, data_sign: &str) -> Vec<String> {
         data_source.split(data_sign).map(|s| s.to_string()).collect()
     }
 
-    /// SQL 注入过滤
+    /// SQL injection filtering
     pub fn sql_filtrate(str: &str) -> String {
         let mut result = str.to_string();
         result = result.replace("'", "\\'");
@@ -178,12 +177,12 @@ pub mod e9571_lib1 {
         result.replace(" ", "")
     }
 
-    /// SQL 注入过滤（仅保留字母和数字）
+    /// SQL injection filtering (keep only letters and digits)
     pub fn sql_filtrate_str(parameter: &str) -> String {
         get_data_preg_address(parameter)
     }
 
-    /// 检查字符串是否在数组中
+    /// Check if string is in array
     pub fn in_array(array_list: &[String], value: &str) -> bool {
         array_list.iter().any(|x| x == value)
     }
@@ -200,12 +199,12 @@ pub mod e9571_lib1 {
         array_list.iter().any(|&x| x == value)
     }
 
-    /// 数字格式化
+    /// Number formatting
     pub fn conversion_num(number: f64, number_place: i32) -> String {
         format!("{:.*}", number_place as usize, number)
     }
 
-    /// 获取本机 IP
+    /// Get local IP
     pub fn create_ip() -> String {
         match local_ip() {
             Ok(ip) => ip.to_string(),
@@ -213,16 +212,16 @@ pub mod e9571_lib1 {
         }
     }
 
-    /// 获取启动参数
+    /// Get startup arguments
     pub fn create_args() -> Vec<String> {
         let args: Vec<String> = env::args().collect();
         for (idx, arg) in args.iter().enumerate() {
-            println!("启动参数 {}: {}", idx, arg);
+            println!("Startup argument {}: {}", idx, arg);
         }
         args
     }
 
-    /// 获取程序文件名（不含扩展名）
+    /// Get program filename (without extension)
     pub fn create_exe_name() -> String {
         let exe_path = env::args().next().unwrap_or_default();
         let path = Path::new(&exe_path);
@@ -232,7 +231,7 @@ pub mod e9571_lib1 {
             .to_string()
     }
 
-    /// 获取可执行文件路径
+    /// Get executable file path
     pub fn create_path_os() -> Result<String, Box<dyn std::error::Error>> {
         let ex = std::env::current_exe()?;
         let ex_path = ex.parent()

@@ -1,6 +1,6 @@
 [package]
 name = "e9571_lib1"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "A Rust crate providing utilities for time formatting, HTTP requests, string parsing, and more"
 license = "MIT"
